@@ -174,7 +174,7 @@ class dirbanknz {
         'Sort order of display. Lowest is displayed first.', '6', '0', now())");
       $db->Execute("insert into " . TABLE_CONFIGURATION . " (configuration_title, configuration_key,
         configuration_value, configuration_description, configuration_group_id, sort_order, date_added) values ('Branch No.',
-        'MODULE_PAYMENT_DIRBANKNZ_BRANCHNUM', '000', '3 digit branch number in the format 000', '6', '1', now());");
+        'MODULE_PAYMENT_DIRBANKNZ_BRANCHNUM', '', 'Optional. Leave blank if included in the account number.', '6', '1', now());");
       $db->Execute("insert into " . TABLE_CONFIGURATION . " (configuration_title, configuration_key,
         configuration_value, configuration_description, configuration_group_id, sort_order, date_added) values ('Bank Account No.',
         'MODULE_PAYMENT_DIRBANKNZ_ACCNUM', '12345678', 'Bank Account No.', '6', '1', now());");

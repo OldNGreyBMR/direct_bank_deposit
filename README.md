@@ -29,7 +29,7 @@ Bank Account Name
 Bank Account Number   
 
 The New Zealand version of this module allows you to configure the following in the admin:  
-Branch No.  
+Branch No. (optional if included in the account number)<br>
 Account No.  
 Account Name  
 Bank Name  
@@ -65,8 +65,8 @@ TO INSTALL on ZC V2.1.0 and greater
 - In the Admin > Modules > Payment Modules select the module and press "Install Module", configure the fields and press "update".
 
 When populated, the bank details are displayed in the admin module. 
-The field "Reference" displays "--$s". This is a payment reference code that displays the customer id 
-  and invoice number when the order is finalised.
+For NZ, the order confirmation email includes the full payment reference.
+Other modules may show a placeholder in Admin until the order is finalised.
 
 ## TO INSTALL on ZC V2.0.0 and V1.5.8
  - Open the zc_plugins folder for your country.   
@@ -75,8 +75,8 @@ The field "Reference" displays "--$s". This is a payment reference code that dis
  - Intergration with OPC requires zencart v2.10 or greater.
 
 When populated, the bank details are displayed in the admin module.  
-The field "Reference" displays "--$s". This is a payment reference code that displays the customer id 
-  and invoice number when the order is finalised.  
+For NZ, the order confirmation email includes the full payment reference.
+Other modules may show a placeholder in Admin until the order is finalised.
 
 ## Virtual products
 The module is disabled if the the order only contains virtual products.
