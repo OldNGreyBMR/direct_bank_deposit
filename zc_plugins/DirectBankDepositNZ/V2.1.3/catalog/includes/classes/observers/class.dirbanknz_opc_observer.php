@@ -141,33 +141,31 @@ class dirbanknz_opc_observer extends base
     //
     protected function buildDetailsHtml(): string
     {
-        $branchnum = htmlspecialchars((string)zen_config('MODULE_PAYMENT_DIRBANKNZ_BRANCHNUM', ''), ENT_QUOTES);
+        $branchnum = htmlspecialchars(trim((string)zen_config('MODULE_PAYMENT_DIRBANKNZ_BRANCHNUM', '')), ENT_QUOTES);
         $accnum    = htmlspecialchars((string)zen_config('MODULE_PAYMENT_DIRBANKNZ_ACCNUM', ''), ENT_QUOTES);
         $accnam    = htmlspecialchars((string)zen_config('MODULE_PAYMENT_DIRBANKNZ_ACCNAM', ''), ENT_QUOTES);
         $banknam   = htmlspecialchars((string)zen_config('MODULE_PAYMENT_DIRBANKNZ_BANKNAM', ''), ENT_QUOTES);
-        if ($accnum === '' && $branchnum === '') {
+        if (trim($accnum) === '') {
             return '';
         }
-
-        $ln = htmlspecialchars((string)($_SESSION['customer_last_name'] ?? ''), ENT_QUOTES);
-        $id = (string)($_SESSION['customer_id'] ?? '');
 
         $title = defined('MODULE_PAYMENT_DIRBANKNZ_TEXT_TITLE') ? MODULE_PAYMENT_DIRBANKNZ_TEXT_TITLE : 'Direct Bank Deposit';
 
         // Pre-show the block only if dirbanknz was previously selected (page re-entry).
         $display = (($_SESSION['payment'] ?? '') === $this->module_code) ? 'block' : 'none';
 
-        $html  = '<span id="dbnz-opc-bank-details" style="display:' . $display . ';margin-top:0.5rem;">';
+        $html  = '<span id="dbnz-opc-bank-details" style="display:' . $display . ';margin-top:0.5rem;overflow-wrap:anywhere;">';
         $html .= '<strong>' . htmlspecialchars($title, ENT_QUOTES) . '</strong><br>';
         $html .= 'Please transfer your total order value to:<br>';
         $html .= '<span style="display:inline-block;margin-left:1rem;">';
-        $html .= 'Branch No.: ' . $branchnum . '<br>';
+        if ($branchnum !== '') {
+            $html .= 'Branch No.: ' . $branchnum . '<br>';
+        }
         $html .= 'Account No.: ' . $accnum . '<br>';
         $html .= 'Account Name: ' . $accnam . '<br>';
-        $html .= 'Bank Name: ' . $banknam . '<br>';
-        $html .= 'Reference: ' . $ln . '-' . $id . '-&lt;order number&gt;<br>';
+        $html .= 'Bank Name: ' . $banknam;
         $html .= '</span>';
-        $html .= 'These details are also included in your order-confirmation email.';
+        $html .= '<br>Use the payment reference in your order confirmation email.';
         $html .= '</span>';
 
         // -----
